@@ -64,16 +64,17 @@
 
 ## 🚨 The problem with "retrieve everything"
 
-With retrieval budget `k` and procedure length `n`, *no retrieval system* can return more than `k/n` of a procedure's steps — regardless of embedding quality:
+**The theory.** When an agent retrieves `k` chunks to answer a query about a procedure with `n` steps, it can return at most `k/n` of the steps — no matter how good the embedding model is. This is a mathematical ceiling, not a software bug:
 
 ```
 PSR@k  ≤  k/n  <  1          ← structural impossibility, not an engineering gap
 ```
 
-On a 25-procedure [WikiHow benchmark](#benchmark-results) (human-authored, 10 domains), the best semantic retrieval baseline hits **74.5%** — pinned exactly at the theoretical ceiling `k/n = 75.8%`.
-AdaptiveMind reaches **91.5%** by compiling recurring procedures into **skills that fire without retrieval**.
+**Why existing systems hit this ceiling.** Every major agent memory system (Mem0, Letta, A-MEM) treats all memory as retrieval problems — you write a memory, you retrieve it later. For factual knowledge this works fine, but for multi-step procedures the retrieval budget `k` will always be smaller than the full procedure length `n`, so steps are inevitably missed.
 
-The baseline cannot improve further. AdaptiveMind has already left that constraint behind.
+**Our solution.** AdaptiveMind routes memory by *access mode* at write time. Procedural memories start as retrievable, but after they are used `≥2` times they compile into **Skills** — atomic units that fire completely, instantly, at near-zero cost, with no retrieval budget limit.
+
+On a 25-procedure [WikiHow benchmark](#-benchmark-results) (human-authored, 10 domains), the best retrieval baseline hits **74.5%** — pinned at its theoretical ceiling `k/n = 75.8%`. AdaptiveMind reaches **91.5%**, 65% cheaper, because compiled skills bypass the ceiling entirely.
 
 ---
 

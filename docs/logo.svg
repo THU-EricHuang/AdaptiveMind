@@ -1,50 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="140" viewBox="0 0 480 140">
-  <defs>
-    <linearGradient id="bar" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%"   stop-color="#E15759"/>
-      <stop offset="25%"  stop-color="#F28E2B"/>
-      <stop offset="50%"  stop-color="#59A14F"/>
-      <stop offset="75%"  stop-color="#4E79A7"/>
-      <stop offset="100%" stop-color="#B07AA1"/>
-    </linearGradient>
-    <linearGradient id="icon-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%"   stop-color="#F28E2B"/>
-      <stop offset="100%" stop-color="#4E79A7"/>
-    </linearGradient>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
 
-  <!-- Icon: stylised brain/circuit node -->
-  <circle cx="62" cy="62" r="46" fill="url(#icon-grad)" opacity="0.15"/>
-  <circle cx="62" cy="62" r="36" fill="none" stroke="url(#icon-grad)" stroke-width="2.5"/>
-  <!-- memory nodes on circle -->
-  <circle cx="62" cy="26" r="5" fill="#F28E2B"/>
-  <circle cx="92" cy="44" r="5" fill="#F28E2B"/>
-  <circle cx="92" cy="80" r="5" fill="#4E79A7"/>
-  <circle cx="62" cy="98" r="5" fill="#4E79A7"/>
-  <circle cx="32" cy="80" r="5" fill="#59A14F"/>
-  <circle cx="32" cy="44" r="5" fill="#E15759"/>
-  <!-- hub -->
-  <circle cx="62" cy="62" r="7" fill="url(#icon-grad)"/>
-  <!-- spokes -->
-  <line x1="62" y1="31" x2="62" y2="55" stroke="#888" stroke-width="1.5"/>
-  <line x1="88" y1="47" x2="68" y2="57" stroke="#888" stroke-width="1.5"/>
-  <line x1="88" y1="77" x2="68" y2="67" stroke="#888" stroke-width="1.5"/>
-  <line x1="62" y1="93" x2="62" y2="69" stroke="#888" stroke-width="1.5"/>
-  <line x1="36" y1="77" x2="56" y2="67" stroke="#888" stroke-width="1.5"/>
-  <line x1="36" y1="47" x2="56" y2="57" stroke="#888" stroke-width="1.5"/>
+  <!-- Brain silhouette (front view, stylised) -->
+  <path d="
+    M 100,22
+    C 84,18  66,22  56,36
+    C 44,50  36,66  34,84
+    C 28,100 30,118 40,130
+    C 50,142 64,148 78,148
+    C 86,152 93,154 100,154
+    C 107,154 114,152 122,148
+    C 136,148 150,142 160,130
+    C 170,118 172,100 166,84
+    C 164,66 156,50 144,36
+    C 134,22 116,18 100,22 Z"
+    fill="#f0f0f0" stroke="#ccc" stroke-width="2"/>
 
-  <!-- Wordmark -->
-  <text x="124" y="75" font-family="Arial Black, Arial, sans-serif"
-        font-size="42" font-weight="900" fill="#1a1a1a" letter-spacing="-1">
-    AdaptiveMind
-  </text>
+  <!-- Corpus callosum (centre dividing line) -->
+  <line x1="100" y1="26" x2="100" y2="152"
+        stroke="#bbb" stroke-width="1.5" stroke-dasharray="5,4"/>
 
-  <!-- Gradient accent bar -->
-  <rect x="124" y="88" width="340" height="5" rx="2.5" fill="url(#bar)"/>
+  <!-- Cortex fold hints -->
+  <path d="M 68,62 C 72,70 70,80 62,84"   fill="none" stroke="#ccc" stroke-width="1.5"/>
+  <path d="M 54,98 C 62,104 60,114 52,118" fill="none" stroke="#ccc" stroke-width="1.5"/>
+  <path d="M 132,62 C 128,70 130,80 138,84" fill="none" stroke="#ccc" stroke-width="1.5"/>
+  <path d="M 146,98 C 138,104 140,114 148,118" fill="none" stroke="#ccc" stroke-width="1.5"/>
 
-  <!-- Tagline -->
-  <text x="124" y="115" font-family="Arial, Helvetica, sans-serif"
-        font-size="14" fill="#666" font-style="italic">
-    Long-horizon agent memory: beyond retrieval, executed forever
-  </text>
+  <!-- ── Five mode dots ── asymmetric, varying size, rainbow colours ── -->
+
+  <!-- SEARCH (red) — small, upper-left, floating out -->
+  <circle cx="44" cy="52" r="11" fill="#E15759"/>
+  <text x="44" y="56" font-family="Arial Black,Arial" font-size="7"
+        font-weight="900" fill="white" text-anchor="middle">S</text>
+
+  <!-- TIMELINE (orange) — medium, upper-right, slightly outside -->
+  <circle cx="158" cy="60" r="14" fill="#F28E2B"/>
+  <text x="158" y="64" font-family="Arial Black,Arial" font-size="8"
+        font-weight="900" fill="white" text-anchor="middle">T</text>
+
+  <!-- GATED (green) — small, left mid, nestled in brain -->
+  <circle cx="52" cy="114" r="10" fill="#59A14F"/>
+  <text x="52" y="118" font-family="Arial Black,Arial" font-size="7"
+        font-weight="900" fill="white" text-anchor="middle">G</text>
+
+  <!-- PINNED (blue) — large, right, prominent -->
+  <circle cx="162" cy="116" r="17" fill="#4E79A7"/>
+  <text x="162" y="121" font-family="Arial Black,Arial" font-size="9"
+        font-weight="900" fill="white" text-anchor="middle">P</text>
+
+  <!-- COMPILED (purple) — largest, breaks below the brain entirely -->
+  <circle cx="116" cy="174" r="20" fill="#B07AA1"/>
+  <text x="116" y="179" font-family="Arial Black,Arial" font-size="10"
+        font-weight="900" fill="white" text-anchor="middle">C</text>
+
+  <!-- Thin spoke lines from brain centre to each dot -->
+  <line x1="96" y1="92" x2="50" y2="56"   stroke="#E15759" stroke-width="1.2" opacity="0.55"/>
+  <line x1="104" y1="88" x2="152" y2="64"  stroke="#F28E2B" stroke-width="1.2" opacity="0.55"/>
+  <line x1="94" y1="100" x2="58" y2="112"  stroke="#59A14F" stroke-width="1.2" opacity="0.55"/>
+  <line x1="106" y1="100" x2="150" y2="114" stroke="#4E79A7" stroke-width="1.4" opacity="0.55"/>
+  <line x1="100" y1="110" x2="114" y2="158" stroke="#B07AA1" stroke-width="1.6" opacity="0.65"/>
+
 </svg>
