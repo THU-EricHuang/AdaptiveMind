@@ -1,0 +1,13 @@
+# Core runtime
+fastapi>=0.110
+uvicorn>=0.27
+numpy>=1.23
+pydantic>=2.0
+
+# Optional: LLM-backed write-time classifier (OpenAI-compatible, e.g. OpenRouter).
+# The system runs fine without it (rule-based fallback).
+openai>=1.30
+
+# No sentence-transformers / sklearn / matplotlib required:
+#  - embeddings use a pure-numpy TF-IDF
+#  - charts are emitted as hand-rolled SVG

@@ -1,0 +1,213 @@
+{
+  "benchmark": "WikiHow (30 real procedures, 10 domains)",
+  "n_procedures": 25,
+  "n_chunks": 698,
+  "n_queries": 150,
+  "avg_steps": 7.92,
+  "retrieval_k": 6,
+  "compile_threshold": 2,
+  "difficulty_check_passed": false,
+  "uniform": {
+    "acc": 0.745,
+    "ci": [
+      0.7325,
+      0.7575
+    ],
+    "cost": 451.6
+  },
+  "adaptive": {
+    "acc": 0.915,
+    "ci": [
+      0.8949791666666667,
+      0.935
+    ],
+    "cost": 157.46666666666667
+  },
+  "delta_acc": 0.17000000000000004,
+  "delta_cost": 0.651313847062297,
+  "ci_gap": 0.1374791666666667,
+  "k_sweep": [
+    {
+      "k": 4,
+      "uniform": {
+        "acc": 0.5066666666666667,
+        "cost": 299.4
+      },
+      "adaptive": {
+        "acc": 0.8355555555555554,
+        "cost": 106.73333333333333
+      }
+    },
+    {
+      "k": 6,
+      "uniform": {
+        "acc": 0.745,
+        "cost": 451.6
+      },
+      "adaptive": {
+        "acc": 0.915,
+        "cost": 157.46666666666667
+      }
+    },
+    {
+      "k": 8,
+      "uniform": {
+        "acc": 0.9,
+        "cost": 602.76
+      },
+      "adaptive": {
+        "acc": 0.9666666666666667,
+        "cost": 207.85333333333332
+      }
+    },
+    {
+      "k": 10,
+      "uniform": {
+        "acc": 0.95,
+        "cost": 744.8
+      },
+      "adaptive": {
+        "acc": 0.9833333333333333,
+        "cost": 255.2
+      }
+    },
+    {
+      "k": 12,
+      "uniform": {
+        "acc": 0.96,
+        "cost": 886.72
+      },
+      "adaptive": {
+        "acc": 0.9866666666666667,
+        "cost": 302.50666666666666
+      }
+    }
+  ],
+  "source_log": [
+    {
+      "url": "https://www.wikihow.com/Cook-Pasta",
+      "title": "Cook Pasta Perfectly: An Easy Guide for Beginners",
+      "n_steps": 8
+    },
+    {
+      "url": "https://www.wikihow.com/Make-Rice",
+      "title": "Cook Rice: Using a Stove, Steamer, or Pressure Cooker",
+      "n_steps": 8
+    },
+    {
+      "url": "https://www.wikihow.com/Treat-a-Burn",
+      "title": "Treat a Burn at Home",
+      "n_steps": 8
+    },
+    {
+      "url": "https://www.wikihow.com/Do-CPR",
+      "title": "4 Ways to Do CPR - wikiHow",
+      "n_steps": 8
+    },
+    {
+      "url": "https://www.wikihow.com/Treat-a-Sprained-Ankle",
+      "title": "4 Ways to Treat a Sprained Ankle - wikiHow",
+      "n_steps": 8
+    },
+    {
+      "url": "https://www.wikihow.com/Unclog-a-Drain",
+      "title": "4 Ways to Unclog a Drain - wikiHow",
+      "n_steps": 8
+    },
+    {
+      "url": "https://www.wikihow.com/Fix-a-Leaky-Faucet",
+      "title": "Fix a Leaky Faucet: Guides for Every Design and Style",
+      "n_steps": 8
+    },
+    {
+      "url": "https://www.wikihow.com/Write-a-Check",
+      "title": "Write a Check: 6 Steps (with Pictures) - wikiHow",
+      "n_steps": 6
+    },
+    {
+      "url": "https://www.wikihow.com/File-Taxes",
+      "title": "6 Ways to File Taxes - wikiHow Life",
+      "n_steps": 8
+    },
+    {
+      "url": "https://www.wikihow.com/Open-a-Bank-Account",
+      "title": "Open a Bank Account (with Pictures) - wikiHow",
+      "n_steps": 8
+    },
+    {
+      "url": "https://www.wikihow.com/Apply-for-a-Passport",
+      "title": "Apply for a Passport (with Pictures) - wikiHow",
+      "n_steps": 8
+    },
+    {
+      "url": "https://www.wikihow.com/Pack-a-Suitcase",
+      "title": "4 Ways to Pack a Bag or Suitcase Efficiently - wikiHow",
+      "n_steps": 8
+    },
+    {
+      "url": "https://www.wikihow.com/Book-a-Flight",
+      "title": "Book a Flight: 11 Steps (with Pictures) - wikiHow",
+      "n_steps": 8
+    },
+    {
+      "url": "https://www.wikihow.com/Give-a-Dog-a-Bath",
+      "title": "Wash a Dog At Home: Easy Step-by-Step Tutorial",
+      "n_steps": 8
+    },
+    {
+      "url": "https://www.wikihow.com/Train-a-Dog-to-Sit",
+      "title": "Train a Dog to Sit (Treat and Click Method) (with Pictures)",
+      "n_steps": 8
+    },
+    {
+      "url": "https://www.wikihow.com/Care-for-a-Cat",
+      "title": "6 Ways to Take Care of a Cat - wikiHow",
+      "n_steps": 8
+    },
+    {
+      "url": "https://www.wikihow.com/Do-a-Push-Up",
+      "title": "Do a Push-Up: Proper Form & Variations to Try",
+      "n_steps": 8
+    },
+    {
+      "url": "https://www.wikihow.com/Reset-a-Password",
+      "title": "Reset a Password: 10 Different Ways with Pictures",
+      "n_steps": 8
+    },
+    {
+      "url": "https://www.wikihow.com/Set-Up-a-Router",
+      "title": "Set Up a Wireless Router: A Step-By-Step Guide",
+      "n_steps": 8
+    },
+    {
+      "url": "https://www.wikihow.com/Back-Up-a-Computer",
+      "title": "6 Ways to Back up a Computer - wikiHow",
+      "n_steps": 8
+    },
+    {
+      "url": "https://www.wikihow.com/Write-a-Thank-You-Note",
+      "title": "Write a Thank You Note: 9 Steps (with Pictures) - wikiHow Fun",
+      "n_steps": 8
+    },
+    {
+      "url": "https://www.wikihow.com/Apologize",
+      "title": "Apologize - wikiHow",
+      "n_steps": 8
+    },
+    {
+      "url": "https://www.wikihow.com/Write-a-Resume",
+      "title": "Make a Resume (with Pictures) - wikiHow",
+      "n_steps": 8
+    },
+    {
+      "url": "https://www.wikihow.com/Prepare-for-a-Job-Interview",
+      "title": "Prepare for a Job Interview & Answer Common Questions",
+      "n_steps": 8
+    },
+    {
+      "url": "https://www.wikihow.com/Write-a-Cover-Letter",
+      "title": "Write a Cover Letter (with Examples)",
+      "n_steps": 8
+    }
+  ]
+}

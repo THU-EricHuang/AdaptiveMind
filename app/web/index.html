@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>AdaptiveMind</title>
+<style>
+  :root{
+    --bg:#0f1419; --panel:#171e26; --panel2:#1e2731; --line:#2b3744;
+    --ink:#e7eef5; --dim:#8aa0b4; --accent:#2e86ab; --warn:#d1495b;
+    --fact:#4c9f70; --proc:#2e86ab; --epi:#b58b2e; --emo:#a6559d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:14px}
+  header{padding:14px 22px;border-bottom:1px solid var(--line);display:flex;
+    align-items:baseline;gap:14px}
+  header h1{font-size:18px;margin:0;letter-spacing:.5px}
+  header .tag{color:var(--dim);font-size:12px}
+  .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:0;height:calc(100vh - 53px)}
+  .col{padding:18px;overflow:auto}
+  .col.left{border-right:1px solid var(--line)}
+  h2{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--dim);
+    margin:0 0 10px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:14px;margin-bottom:14px}
+  .row{display:flex;gap:8px}
+  input,select,button,textarea{font:inherit}
+  input[type=text]{flex:1;background:var(--panel2);border:1px solid var(--line);
+    color:var(--ink);border-radius:8px;padding:10px 12px}
+  select{background:var(--panel2);border:1px solid var(--line);color:var(--ink);
+    border-radius:8px;padding:0 8px}
+  button{background:var(--accent);color:#fff;border:0;border-radius:8px;
+    padding:10px 14px;cursor:pointer}
+  button.ghost{background:var(--panel2);border:1px solid var(--line);color:var(--ink)}
+  button.warn{background:var(--warn)}
+  .hint{color:var(--dim);font-size:12px;margin-top:6px}
+  .badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;
+    font-weight:600;color:#fff}
+  .b-factual{background:var(--fact)} .b-procedural{background:var(--proc)}
+  .b-episodic{background:var(--epi)} .b-emotional{background:var(--emo)}
+  .mode{font-size:11px;color:var(--dim)}
+  .mem{border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin-bottom:8px;
+    background:var(--panel2)}
+  .mem .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .mem .content{margin-top:5px;color:var(--ink)}
+  .small{font-size:11px;color:var(--dim)}
+  .skill{border:1px solid #2e86ab55;background:#16222c;border-radius:8px;padding:11px;
+    margin-bottom:10px}
+  .skill ol{margin:6px 0 6px 18px;padding:0}
+  .skill li{margin:2px 0}
+  .axis{margin:6px 0 2px}
+  .gradient-track{position:relative;height:46px;margin:18px 6px 6px}
+  .gradient-bar{position:absolute;top:18px;left:0;right:0;height:6px;border-radius:6px;
+    background:linear-gradient(90deg,#d1495b,#b58b2e,#4c9f70,#2e86ab)}
+  .tick{position:absolute;top:8px;transform:translateX(-50%);text-align:center}
+  .tick .dot{width:12px;height:12px;border-radius:50%;background:#fff;margin:0 auto;
+    border:2px solid #0f1419}
+  .tick .lab{font-size:10px;color:var(--dim);margin-top:14px;white-space:nowrap}
+  .pill{position:absolute;top:-2px;transform:translateX(-50%);width:10px;height:10px;
+    border-radius:50%;border:2px solid #fff}
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th,td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line)}
+  th{color:var(--dim);font-weight:600}
+  .kpi{display:flex;gap:10px;flex-wrap:wrap}
+  .kpi .box{flex:1;min-width:90px;background:var(--panel2);border:1px solid var(--line);
+    border-radius:8px;padding:9px}
+  .kpi .n{font-size:20px;font-weight:700}
+  .kpi .l{font-size:11px;color:var(--dim)}
+  .trace{font-family:ui-monospace,Consolas,monospace;font-size:11px;color:var(--dim);
+    white-space:pre-wrap;margin-top:6px}
+  a{color:var(--accent)}
+</style>
+</head>
+<body>
+<header>
+  <h1>AdaptiveMind</h1>
+  <span class="tag">memory organized by <b>access mode</b>, not storage &mdash; facts are searched, skills fire without retrieval</span>
+</header>
+
+<div class="wrap">
+  <!-- LEFT: interact -->
+  <div class="col left">
+    <div class="card">
+      <h2>Teach a memory</h2>
+      <div class="row">
+        <input id="writeBox" type="text" placeholder="e.g. To deploy the web service: build image; run tests; push; apply manifests; verify health"/>
+        <select id="domain">
+          <option value="general">general</option>
+          <option value="education">education</option>
+          <option value="companion">companion</option>
+        </select>
+        <button onclick="doWrite()">Store</button>
+      </div>
+      <div class="hint">The type is recognized at write time, then placed on its native access path.</div>
+      <div id="writeOut"></div>
+    </div>
+
+    <div class="card">
+      <h2>Recall</h2>
+      <div class="row">
+        <input id="recallBox" type="text" placeholder="e.g. how do i deploy the web service?"/>
+        <button onclick="doRecall()">Recall</button>
+      </div>
+      <div class="hint">Ask the same procedure twice &mdash; watch it compile into a skill and stop using retrieval.</div>
+      <div id="recallOut"></div>
+    </div>
+
+    <div class="card">
+      <h2>Automation gradient</h2>
+      <div class="small">Every memory sits somewhere between "searched every time" and "fires automatically".</div>
+      <div class="gradient-track" id="gradient"></div>
+    </div>
+
+    <div class="card">
+      <button class="ghost" onclick="seed()">Seed demo memories</button>
+      <button class="ghost" onclick="refresh()">Refresh</button>
+    </div>
+  </div>
+
+  <!-- RIGHT: state -->
+  <div class="col">
+    <div class="card">
+      <h2>Memory store</h2>
+      <div class="kpi" id="kpi"></div>
+    </div>
+
+    <div class="card">
+      <h2>Compiled skills <span class="small">(fire without retrieval &mdash; auditable &amp; reversible)</span></h2>
+      <div id="skills"><div class="small">No skills yet. Recall a procedure twice to compile one.</div></div>
+    </div>
+
+    <div class="card">
+      <h2>Memories</h2>
+      <div id="memories"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const TYPE_COLOR={factual:'b-factual',procedural:'b-procedural',episodic:'b-episodic',emotional:'b-emotional'};
+const MODE_POS={search:0.0,timeline:0.3,gated:0.5,pinned:0.8,compiled:1.0};
+
+async function api(path,method,body){
+  const r=await fetch(path,{method:method||'GET',
+    headers:{'Content-Type':'application/json'},
+    body:body?JSON.stringify(body):undefined});
+  return r.json();
+}
+function esc(s){return (s||'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+
+async function doWrite(){
+  const t=document.getElementById('writeBox').value.trim();
+  if(!t)return;
+  const d=document.getElementById('domain').value;
+  const res=await api('/api/chat','POST',{text:t,domain:d});
+  const c=res.classification;
+  document.getElementById('writeOut').innerHTML=
+    `<div class="mem"><div class="top">
+       <span class="badge ${TYPE_COLOR[c.type]}">${c.type}</span>
+       <span class="mode">access: <b>${c.access_mode}</b> &middot; gradient ${c.gradient_position} &middot; via ${c.source}</span>
+     </div>
+     <div class="small">${esc(c.reason)}</div>
+     <div class="content">stored ${res.stored.length} unit(s)</div></div>`;
+  document.getElementById('writeBox').value='';
+  refresh();
+}
+
+async function doRecall(){
+  const q=document.getElementById('recallBox').value.trim();
+  if(!q)return;
+  const res=await api('/api/recall','POST',{query:q});
+  const tr=res.trace;
+  const fired = tr.fired_skill_id!=null;
+  document.getElementById('recallOut').innerHTML=
+    `<div class="mem" style="border-color:${fired?'#2e86ab':'#2b3744'}">
+       <div class="top">
+         <span class="badge ${fired?'b-procedural':''}" style="${fired?'':'background:#3a4a5a'}">
+           ${fired?'SKILL FIRED (no retrieval)':'access: '+tr.mode}</span>
+         <span class="mode">cost ${tr.token_cost} tok &middot; ${tr.compare_ops} compares</span>
+       </div>
+       <div class="content">${res.answer.map(a=>'• '+esc(a)).join('<br>')||'<span class="small">nothing found</span>'}</div>
+       <div class="trace">${esc(tr.note)}</div>
+     </div>`;
+  refresh();
+}
+
+async function seed(){ await api('/api/seed','POST',{}); refresh(); }
+
+async function auditSkill(id){
+  const a=await api('/api/skill/'+id+'/audit');
+  const prov=(a.provenance||[]).map(p=>`#${p.id} (used ${p.use_count}x): ${esc(p.content)}`).join('<br>');
+  alert('Why this skill fires — traced to its source memories:\n\n'
+    + (a.provenance||[]).map(p=>`#${p.id} [used ${p.use_count}x] ${p.content}`).join('\n'));
+}
+async function rollbackSkill(id){
+  await api('/api/skill/'+id+'/rollback','POST',{}); refresh();
+}
+
+function renderGradient(memories){
+  const labels=[['search','search\n(every time)',0.0],['timeline','timeline',0.3],
+    ['gated','gated',0.5],['pinned','pinned\n(auto)',0.8],['compiled','compiled',1.0]];
+  let h='<div class="gradient-bar"></div>';
+  labels.forEach(([_,lab,pos])=>{
+    h+=`<div class="tick" style="left:${pos*100}%">
+        <div class="dot"></div><div class="lab">${lab.replace('\n','<br>')}</div></div>`;
+  });
+  // place a pill per access mode count
+  const counts={};
+  memories.forEach(m=>{counts[m.access]=(counts[m.access]||0)+1;});
+  Object.entries(counts).forEach(([mode,n])=>{
+    const pos=(MODE_POS[mode]??0)*100;
+    h+=`<div class="pill" style="left:${pos}%;background:#2e86ab" title="${mode}: ${n}"></div>`;
+  });
+  document.getElementById('gradient').innerHTML=h;
+}
+
+async function refresh(){
+  const s=await api('/api/snapshot');
+  const st=s.stats;
+  document.getElementById('kpi').innerHTML=
+    `<div class="box"><div class="n">${st.total_memories}</div><div class="l">memories</div></div>
+     <div class="box"><div class="n">${st.total_skills}</div><div class="l">skills</div></div>`
+    + Object.entries(st.by_type).map(([k,v])=>
+        `<div class="box"><div class="n">${v}</div><div class="l">${k}</div></div>`).join('');
+
+  document.getElementById('skills').innerHTML = s.skills.length? s.skills.map(sk=>
+    `<div class="skill">
+       <div class="top" style="display:flex;justify-content:space-between">
+         <b>${esc(sk.intent)}</b>
+         <span class="small">${sk.active?'active':'rolled back'} &middot; fired ${sk.fire_count}x</span>
+       </div>
+       <ol>${sk.steps.map(x=>'<li>'+esc(x)+'</li>').join('')}</ol>
+       <div class="small">provenance: ${sk.source_memory_ids.length} source memories</div>
+       <div style="margin-top:8px">
+         <button class="ghost" onclick="auditSkill(${sk.id})">Why? (audit)</button>
+         <button class="warn" onclick="rollbackSkill(${sk.id})">Roll back</button>
+       </div>
+     </div>`).join('') : '<div class="small">No skills yet. Recall a procedure twice to compile one.</div>';
+
+  document.getElementById('memories').innerHTML = s.memories.slice().reverse().map(m=>
+    `<div class="mem"><div class="top">
+       <span class="badge ${TYPE_COLOR[m.type]}">${m.type}</span>
+       <span class="mode">${m.access} &middot; used ${m.use_count}x${m.procedure_key?' &middot; '+esc(m.procedure_key):''}</span>
+     </div><div class="content">${esc(m.content)}</div></div>`).join('')
+     || '<div class="small">empty</div>';
+
+  renderGradient(s.memories);
+}
+refresh();
+</script>
+</body>
+</html>

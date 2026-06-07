@@ -1,0 +1,29 @@
+# ── secrets (never upload) ────────────────────────────────────────────────────
+app/.env.local
+*.key
+
+# ── runtime data ──────────────────────────────────────────────────────────────
+app/data/
+*.db
+*.db-shm
+*.db-wal
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# ── research notes (keep in local workspace, not on GitHub) ──────────────────
+01_MemoMind_分析报告.md
+02_AdaptiveMind_方案设计.md
+03_AdaptiveMind_方案V2_调用方式梯度.md
+EVAL_RESULTS_LOG.md
+locomo-main/
+locomo-main.zip
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
