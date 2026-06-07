@@ -1,8 +1,6 @@
 ﻿<div align="center">
 
-<img src="docs/architecture.png" width="780" alt="AdaptiveMind"/>
-
-<h1>⚡ AdaptiveMind</h1>
+<img src="docs/logo.png" width="520" alt="AdaptiveMind"/>
 
 <h3><em>Long-horizon agent memory: beyond retrieval, executed forever — no ceiling, no cost.</em></h3>
 
@@ -39,7 +37,32 @@
 
 ---
 
-## The problem with "retrieve everything"
+## 📣 News
+
+- **[2026-06]** AdaptiveMind open-sourced. WikiHow benchmark (+17pp, 65% cheaper) released.
+- **[2026-06]** Architecture: four access modes (SEARCH / TIMELINE / GATED / COMPILED) with provenance-tracked skill compilation.
+
+---
+
+## 📑 Table of Contents
+
+- [🚨 The Problem](#-the-problem-with-retrieve-everything)
+- [🏗️ System Overview](#%EF%B8%8F-system-overview)
+- [⚙️ Core Operations](#%EF%B8%8F-core-operations)
+- [🧠 Memory Types](#-memory-types)
+- [📊 Benchmark Results](#-benchmark-results)
+- [🆚 Comparison](#-comparison)
+- [🚀 Long-Horizon Agents](#-why-this-matters-for-long-horizon-agents)
+- [🎯 Use Cases](#-use-cases)
+- [🛠️ Installation](#%EF%B8%8F-installation)
+- [🖥️ Dashboard](#%EF%B8%8F-dashboard)
+- [🔌 API](#-api)
+- [🗺️ Roadmap](#%EF%B8%8F-roadmap)
+- [📚 Citation](#-citation)
+
+---
+
+## 🚨 The problem with "retrieve everything"
 
 With retrieval budget `k` and procedure length `n`, *no retrieval system* can return more than `k/n` of a procedure's steps — regardless of embedding quality:
 
@@ -54,7 +77,7 @@ The baseline cannot improve further. AdaptiveMind has already left that constrai
 
 ---
 
-## System overview
+## 🏗️ System overview
 
 <div align="center">
 <img src="docs/architecture.png" width="860" alt="AdaptiveMind Architecture"/>
@@ -75,9 +98,9 @@ AdaptiveMind places every memory on an **automation gradient**:
 
 ---
 
-## Core operations
+## ⚙️ Core operations
 
-### Write — classify and route at input time
+### ✍️ Write — classify and route at input time
 
 ```bash
 POST /api/chat  {"text": "...", "domain": "engineering"}
@@ -90,7 +113,7 @@ POST /api/chat  {"text": "...", "domain": "engineering"}
 | **Episodic** | Timestamped event | TIMELINE — reconstructed by time |
 | **Emotional** | Affect + active domain | GATED — only active in configured domains |
 
-### Recall — route by access mode, not content similarity
+### 🔍 Recall — route by access mode, not content similarity
 
 ```bash
 POST /api/recall  {"query": "how do I deploy?", "domain": "engineering"}
@@ -101,7 +124,7 @@ POST /api/recall  {"query": "how do I deploy?", "domain": "engineering"}
 - **Episodic** → time-ordered reconstruction
 - **Gated** → responds only in education / companion / wellbeing domains
 
-### Compile — procedures become skills
+### ⚡ Compile — procedures become skills
 
 After `COMPILE_THRESHOLD` uses (default 2):
 1. All steps extracted → stored as atomic Skill
@@ -115,7 +138,7 @@ After `COMPILE_THRESHOLD` uses (default 2):
 3rd+ use: PINNED → complete steps, ~0 tokens
 ```
 
-### Audit & Rollback — what human memory cannot do
+### 🔎 Audit & Rollback — what human memory cannot do
 
 ```bash
 GET  /api/skill/1/audit    # trace skill → source memories
@@ -126,7 +149,7 @@ Human habits are fast but opaque and hard to undo. AdaptiveMind skills are equal
 
 ---
 
-## Memory types
+## 🧠 Memory types
 
 | Type | Access | Cost | Typical content |
 |---|---|---|---|
@@ -137,9 +160,9 @@ Human habits are fast but opaque and hard to undo. AdaptiveMind skills are equal
 
 ---
 
-## Benchmark results
+## 📊 Benchmark results
 
-### WikiHow — 25 real procedures, 10 domains
+### 📚 WikiHow — 25 real procedures, 10 domains
 
 > Human-authored WikiHow data. Not designed to match our architecture.
 
@@ -167,7 +190,7 @@ Human habits are fast but opaque and hard to undo. AdaptiveMind skills are equal
 
 </div>
 
-### Synthetic — 10 procedure types, factual + procedural split
+### 🔬 Synthetic — 10 procedure types, factual + procedural split
 
 <div align="center">
 <img src="docs/fig1_synthetic.png" width="580" alt="Synthetic result"/>
@@ -177,7 +200,7 @@ Factual: **exact parity** (95% = 95%). Procedural: **+29 pp, 60% cheaper**. The 
 
 ---
 
-## Comparison
+## 🆚 Comparison
 
 > Note: some systems (e.g. MemGPT, CogMem) store procedural or skill-like memories. The claims below are about the specific combination of **access-mode routing + provenance-tracked compilation + on-demand rollback** — not about compilation alone.
 
@@ -196,7 +219,7 @@ The key differentiator is not compilation alone — it is the combination of (a)
 
 ---
 
-## Why this matters for long-horizon agents
+## 🚀 Why this matters for long-horizon agents
 
 Most agent memory work focuses on **single-turn retrieval** quality. Long-horizon tasks expose a different bottleneck: the agent repeatedly retrieves the same multi-step procedures across a task chain, paying k tokens each time and still never returning all steps.
 
@@ -212,7 +235,7 @@ For a 20-step autonomous agent run that executes the same deployment procedure 8
 
 ---
 
-## Use cases
+## 🎯 Use cases
 
 | Scenario | Memory types | Long-horizon benefit |
 |---|---|---|
@@ -224,7 +247,7 @@ For a 20-step autonomous agent run that executes the same deployment procedure 8
 
 ---
 
-## Installation
+## 🛠️ Installation
 
 ```bash
 git clone https://github.com/THU-EricHuang/AdaptiveMind.git
@@ -246,7 +269,7 @@ cd app
 
 ---
 
-## Configuration
+## ⚙️ Configuration
 
 ```ini
 # app/.env.local  (copy from app/.env.example)
@@ -263,7 +286,7 @@ ADAPTIVEMIND_COMPILE_THRESHOLD=2   # uses before a procedure becomes a skill
 
 ---
 
-## Dashboard
+## 🖥️ Dashboard
 
 Open **http://127.0.0.1:8000** and try:
 
@@ -276,7 +299,7 @@ Open **http://127.0.0.1:8000** and try:
 
 ---
 
-## API
+## 🔌 API
 
 ```bash
 # Write
@@ -296,7 +319,7 @@ curl -X POST http://localhost:8000/api/skill/1/rollback
 
 ---
 
-## Project layout
+## 📁 Project layout
 
 ```
 AdaptiveMind/
@@ -314,14 +337,14 @@ AdaptiveMind/
 
 ---
 
-## Roadmap
+## 🗺️ Roadmap
 
 - [ ] Utility-driven compilation (outcome signal, not frequency)
 - [ ] Automatic skill demotion when hit rate degrades
 - [ ] MCP server interface for Claude Code integration
 - [ ] AMA-Bench integration (ICML 2026)
 
-### Dreaming — background memory consolidation
+### 💤 Dreaming — background memory consolidation
 
 Recent work from Claude and ChatGPT describes **background memory updates that run while the agent is idle** — analogous to how the human brain consolidates memories during sleep. AdaptiveMind's access-mode design is a natural fit for this:
 
@@ -334,7 +357,7 @@ This would add a `dream()` API call — triggered on idle or by schedule — tha
 
 ---
 
-## Citation
+## 📚 Citation
 
 ```bibtex
 @misc{adaptivemind2026,
