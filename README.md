@@ -1,20 +1,41 @@
 ﻿<div align="center">
 
+<img src="docs/architecture.png" width="780" alt="AdaptiveMind"/>
+
 <h1>⚡ AdaptiveMind</h1>
 
 <h3><em>Long-horizon agent memory: beyond retrieval, executed forever — no ceiling, no cost.</em></h3>
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10+-3776AB.svg)](https://python.org)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.104+-009688.svg)](https://fastapi.tiangolo.com)
-[![SQLite](https://img.shields.io/badge/Storage-SQLite-003B57.svg)](https://sqlite.org)
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg?logo=opensourceinitiative&logoColor=white" alt="License"/></a>
+  <a href="https://python.org"><img src="https://img.shields.io/badge/Python-3.10+-3776AB.svg?logo=python&logoColor=white" alt="Python"/></a>
+  <a href="https://fastapi.tiangolo.com"><img src="https://img.shields.io/badge/FastAPI-0.104+-009688.svg?logo=fastapi&logoColor=white" alt="FastAPI"/></a>
+  <a href="https://sqlite.org"><img src="https://img.shields.io/badge/Storage-SQLite-003B57.svg?logo=sqlite&logoColor=white" alt="SQLite"/></a>
+  <img src="https://img.shields.io/badge/WikiHow_Benchmark-+17pp_accuracy-E15759.svg?logo=checkmarx&logoColor=white" alt="Benchmark"/>
+  <img src="https://img.shields.io/badge/Token_Cost-65%25_cheaper-4E79A7.svg?logo=lightning&logoColor=white" alt="Cost"/>
+  <img src="https://img.shields.io/badge/Offline-capable-59A14F.svg?logo=serverless&logoColor=white" alt="Offline"/>
+</p>
 
-**Agent memory with four access modes — facts are searched, skills fire automatically.**
+<p align="center">
+  <b>Four access modes · Procedural compilation · Auditable skills · Provenance + rollback</b>
+</p>
 
-Every existing agent memory system asks the same question: *how do we retrieve better?*
-AdaptiveMind asks a different one: ***does this memory need to be retrieved at all?***
+<table align="center">
+<tr>
+  <td align="center"><b>🔍 SEARCH</b><br/>Facts retrieved<br/>on demand</td>
+  <td align="center"><b>📅 TIMELINE</b><br/>Episodic memory<br/>by time</td>
+  <td align="center"><b>🚪 GATED</b><br/>Emotional context<br/>domain-scoped</td>
+  <td align="center"><b>📌 PINNED</b><br/>Procedures fire<br/>without retrieval</td>
+  <td align="center"><b>🧠 COMPILED</b><br/>Behavior<br/>internalized</td>
+</tr>
+</table>
 
 </div>
+
+---
+
+> Every existing agent memory system asks: *how do we retrieve better?*
+> AdaptiveMind asks a different question: ***does this memory need to be retrieved at all?***
 
 ---
 
@@ -317,7 +338,7 @@ This would add a `dream()` API call — triggered on idle or by schedule — tha
 
 ```bibtex
 @misc{adaptivemind2026,
-  title  = {AdaptiveMind: Some Memories Should Fire, Not Be Fetched},
+  title  = {AdaptiveMind: Long-Horizon Agent Memory Beyond Retrieval},
   author = {THU-EricHuang},
   year   = {2026},
   url    = {https://github.com/THU-EricHuang/AdaptiveMind}
