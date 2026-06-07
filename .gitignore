@@ -17,6 +17,8 @@ venv/
 *.egg-info/
 
 # ── research notes (keep in local workspace, not on GitHub) ──────────────────
+RESEARCH_REPORT.md
+app/eval/BENCHMARK_METHODOLOGY.md
 01_MemoMind_分析报告.md
 02_AdaptiveMind_方案设计.md
 03_AdaptiveMind_方案V2_调用方式梯度.md

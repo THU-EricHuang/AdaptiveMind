@@ -280,7 +280,6 @@ curl -X POST http://localhost:8000/api/skill/1/rollback
 ```
 AdaptiveMind/
 ├── README.md
-├── RESEARCH_REPORT.md     # technical report with proofs
 ├── docs/                  # PNG figures + benchmark JSON
 └── app/
     ├── adaptivemind/      # core library (7 modules)
